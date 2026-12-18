@@ -25,6 +25,10 @@ const idInput = document.querySelector("#nexta-id");
 const passwordInput = document.querySelector("#password");
 const userIdLabel = document.querySelector("#user-id-label");
 const logoutButton = document.querySelector("#logout-button");
+const forgotPasswordButton = document.querySelector("#forgot-password-button");
+const passwordHelpDialog = document.querySelector("#password-help-dialog");
+const closePasswordHelp = document.querySelector("#close-password-help");
+const confirmPasswordHelp = document.querySelector("#confirm-password-help");
 
 // Firebase Email/Password Auth requires an email-shaped identifier.
 // NEXTA exposes only the ID in its UI and maps it to a private synthetic
@@ -80,4 +84,21 @@ onAuthStateChanged(auth, (user) => {
   } else {
     showScreen("login");
   }
+});
+
+forgotPasswordButton.addEventListener("click", () => {
+  passwordHelpDialog.hidden = false;
+  closePasswordHelp.focus();
+});
+function closePasswordHelpDialog() {
+  passwordHelpDialog.hidden = true;
+  forgotPasswordButton.focus();
+}
+closePasswordHelp.addEventListener("click", closePasswordHelpDialog);
+confirmPasswordHelp.addEventListener("click", closePasswordHelpDialog);
+passwordHelpDialog.addEventListener("click", (event) => {
+  if (event.target === passwordHelpDialog) closePasswordHelpDialog();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !passwordHelpDialog.hidden) closePasswordHelpDialog();
 });

@@ -20,19 +20,10 @@
     </section>
 
     <section id="login-screen" class="login-layout" hidden>
-      <div class="login-visual">
-        <div class="visual-brand"><img class="brand-logo" src="./logo.svg" alt="NEXTA"></div>
-        <div class="visual-copy">
-          <p class="eyebrow">LEARN BEYOND LIMITS</p>
-          <h1>一人ひとりに、<br>最適な学びを。</h1>
-          <p>理解度に合わせて学習を進める、AIと人が支える学習プラットフォーム。</p>
-        </div>
-      </div>
-      <div class="login-panel">
+      <div class="login-wrap">
+        <div class="login-brand"><img class="brand-logo" src="./logo.svg" alt="NEXTA"></div>
         <form id="login-form" class="login-card">
-          <div class="mobile-brand"><img class="brand-logo" src="./logo.svg" alt="NEXTA"></div>
-          <p class="eyebrow">WELCOME BACK</p>
-          <h2>ログイン</h2>
+          <h1>ログイン</h1>
           <p class="login-description">NEXTA IDでログインしてください。</p>
           <label for="nexta-id">NEXTA ID</label>
           <input id="nexta-id" name="nextaId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="NEXTA ID" required maxlength="64">
@@ -40,8 +31,16 @@
           <input id="password" name="password" type="password" autocomplete="current-password" placeholder="パスワード" required>
           <p id="login-error" class="error-message" role="alert" hidden></p>
           <button id="login-button" class="primary-button" type="submit"><span>ログイン</span><span aria-hidden="true">→</span></button>
-          <p class="login-note">アカウントは管理者から発行されます。</p>
+          <button id="forgot-password-button" class="forgot-password-button" type="button">パスワードを忘れた場合</button>
         </form>
+      </div>
+      <div id="password-help-dialog" class="dialog-backdrop" hidden>
+        <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="password-help-title">
+          <button id="close-password-help" class="dialog-close" type="button" aria-label="閉じる">×</button>
+          <h2 id="password-help-title">パスワードを忘れた場合</h2>
+          <p>パスワードの再設定は、先生に依頼してください。先生がパスワードをリセットします。</p>
+          <button id="confirm-password-help" class="primary-button dialog-confirm" type="button">確認</button>
+        </section>
       </div>
     </section>
 

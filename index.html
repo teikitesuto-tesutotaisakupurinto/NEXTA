@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="NEXTA - AIと人が支える個別最適化学習プラットフォーム">
+  <title>NEXTA | 学習プラットフォーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="loading-screen" class="loading-screen" aria-live="polite">
+      <div class="brand-mark">N</div>
+      <p>NEXTA</p>
+      <span class="spinner" aria-label="読み込み中"></span>
+    </section>
+
+    <section id="login-screen" class="login-layout" hidden>
+      <div class="login-visual">
+        <div class="visual-brand"><span class="brand-mark">N</span><span>NEXTA</span></div>
+        <div class="visual-copy">
+          <p class="eyebrow">LEARN BEYOND LIMITS</p>
+          <h1>一人ひとりに、<br>最適な学びを。</h1>
+          <p>理解度に合わせて学習を進める、AIと人が支える学習プラットフォーム。</p>
+        </div>
+        <div class="visual-footer">NEXTA LEARNING PLATFORM</div>
+      </div>
+      <div class="login-panel">
+        <form id="login-form" class="login-card">
+          <div class="mobile-brand"><span class="brand-mark">N</span><span>NEXTA</span></div>
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>ログイン</h2>
+          <p class="login-description">NEXTA IDでログインしてください。</p>
+          <label for="nexta-id">NEXTA ID</label>
+          <input id="nexta-id" name="nextaId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="NEXTA ID" required maxlength="64">
+          <label for="password">パスワード</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="パスワード" required>
+          <p id="login-error" class="error-message" role="alert" hidden></p>
+          <button id="login-button" class="primary-button" type="submit"><span>ログイン</span><span aria-hidden="true">→</span></button>
+          <p class="login-note">アカウントは管理者から発行されます。</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard-screen" class="dashboard" hidden>
+      <header class="topbar">
+        <div class="topbar-brand"><span class="brand-mark">N</span><span>NEXTA</span></div>
+        <div class="topbar-user"><span id="user-id-label"></span><button id="logout-button" class="text-button" type="button">ログアウト</button></div>
+      </header>
+      <div class="dashboard-content">
+        <p class="eyebrow">MY LEARNING</p>
+        <h1>学習ホーム</h1>
+        <p class="welcome-text">今日の学習を始めましょう。</p>
+        <div class="dashboard-grid">
+          <article class="feature-card feature-primary"><span class="feature-icon">01</span><h2>学習を始める</h2><p>自分に合ったカリキュラムで学習を進めます。</p><span class="card-arrow">→</span></article>
+          <article class="feature-card"><span class="feature-icon">02</span><h2>理解度を確認</h2><p>単元ごとの理解度と学習状況を確認します。</p><span class="card-arrow">→</span></article>
+          <article class="feature-card"><span class="feature-icon">03</span><h2>AIに質問</h2><p>わからない問題をAIに質問できます。</p><span class="card-arrow">→</span></article>
+        </div>
+        <p class="coming-soon">学習機能は順次追加されます。</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

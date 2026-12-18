@@ -23,3 +23,9 @@
 .dialog-close{position:absolute;top:12px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#f1f4f9;color:#536078;font-size:24px;cursor:pointer;}
 .dialog-confirm{width:100%;justify-content:center;}
 @media(max-width:760px){.login-layout{display:flex;}.login-wrap{gap:30px;}.login-brand .brand-logo{width:190px;height:86px;}.login-card{padding:30px 24px;}.help-dialog{padding:32px 24px 24px;}}
+
+
+/* Larger, tightly-cropped NEXTA logo */
+.login-wrap{width:min(100%,460px);}
+.login-brand .brand-logo{width:360px;height:78px;object-fit:contain;}
+@media(max-width:760px){.login-brand .brand-logo{width:min(100%,320px);height:70px;}}

@@ -33,5 +33,5 @@
 
 /* Login alignment and restored source-logo crop */
 #login-button{justify-content:center;text-align:center;}
-.login-brand .brand-logo{width:360px;height:78px;object-fit:cover;object-position:center center;}
+.login-brand .brand-logo{width:360px;height:78px;object-fit:contain;object-position:center;}
 @media(max-width:760px){.login-brand .brand-logo{width:min(100%,320px);height:70px;}}

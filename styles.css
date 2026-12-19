@@ -70,3 +70,26 @@
 .secondary-button:hover{background:#f5f7fb;}
 .logout-dialog .error-message{margin:0 0 14px;}
 @media(max-width:480px){.logout-dialog-actions{flex-direction:column-reverse;}.logout-dialog-actions button{width:100%;}}
+
+
+/* NEXTA logo size refinement */
+.loading-logo{
+  width:min(480px, calc(100vw - 40px));
+  max-height:none;
+}
+.login-brand .brand-logo{
+  width:min(480px, calc(100vw - 40px));
+  max-height:none;
+  height:auto;
+}
+.topbar-brand .brand-logo{
+  width:180px;
+  max-height:56px;
+  height:auto;
+}
+@media(max-width:760px){
+  .login-brand .brand-logo{
+    width:min(360px, calc(100vw - 40px));
+    max-height:none;
+  }
+}

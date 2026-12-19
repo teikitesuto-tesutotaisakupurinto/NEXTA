@@ -1,15 +1,33 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // A signed-in user may read only their own role record.
-    // Role records must be provisioned by a trusted administrator.
+    function signedIn() { return request.auth != null; }
+    function myProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isTeacher() { return signedIn() && myProfile().role == "teacher" && myProfile().enabled == true; }
+    function isStudent() { return signedIn() && myProfile().role == "student" && myProfile().enabled == true; }
+
     match /users/{userId} {
-      allow get: if request.auth != null && request.auth.uid == userId;
+      allow get: if signedIn() && request.auth.uid == userId;
       allow list, create, update, delete: if false;
     }
-
-    // All learning and management collections remain closed until
-    // their ownership- and role-aware rules are implemented.
+    match /materials/{materialId} {
+      allow get, list: if isTeacher() || (isStudent() && resource.data.published == true);
+      allow create: if isTeacher()
+        && request.resource.data.keys().hasOnly(["title","subject","grade","description","content","published","createdAt","createdBy"])
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isTeacher()
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.keys().hasOnly(["title","subject","grade","description","content","published","createdAt","createdBy"]);
+      allow delete: if isTeacher();
+    }
+    match /studentProgress/{progressId} {
+      allow create, update: if isStudent()
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.keys().hasOnly(["studentId","materialId","status","completedAt"])
+        && request.resource.data.status == "completed";
+      allow get, list: if isTeacher() || (isStudent() && resource.data.studentId == request.auth.uid);
+      allow delete: if isTeacher();
+    }
     match /{document=**} {
       allow read, write: if false;
     }

@@ -59,6 +59,17 @@
         </div>
         <p class="coming-soon">学習機能は順次追加されます。</p>
       </div>
+      <div id="logout-dialog" class="dialog-backdrop" hidden>
+        <section class="help-dialog logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title">
+          <h2 id="logout-dialog-title">ログアウトしますか？</h2>
+          <p>現在のアカウントからログアウトします。よろしいですか？</p>
+          <p id="logout-error" class="error-message" role="alert" hidden></p>
+          <div class="logout-dialog-actions">
+            <button id="cancel-logout-button" class="secondary-button" type="button">キャンセル</button>
+            <button id="confirm-logout-button" class="primary-button" type="button">ログアウトする</button>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
   <script type="module" src="./app.js"></script>

@@ -52,12 +52,15 @@
         <p class="eyebrow">MY LEARNING</p>
         <h1>学習ホーム</h1>
         <p class="welcome-text">今日の学習を始めましょう。</p>
-        <div class="dashboard-grid">
-          <article class="feature-card feature-primary"><span class="feature-icon">01</span><h2>学習を始める</h2><p>自分に合ったカリキュラムで学習を進めます。</p><span class="card-arrow">→</span></article>
-          <article class="feature-card"><span class="feature-icon">02</span><h2>理解度を確認</h2><p>単元ごとの理解度と学習状況を確認します。</p><span class="card-arrow">→</span></article>
-          <article class="feature-card"><span class="feature-icon">03</span><h2>AIに質問</h2><p>わからない問題をAIに質問できます。</p><span class="card-arrow">→</span></article>
-        </div>
-        <p class="coming-soon">学習機能は順次追加されます。</p>
+        <section class="learning-section">
+          <div class="section-heading"><div><p class="eyebrow">ASSIGNED MATERIALS</p><h2>学習教材</h2></div><span id="learning-count" class="count-label">読み込み中</span></div>
+          <p id="materials-message" class="materials-message">教材を読み込んでいます。</p>
+          <div id="materials-list" class="materials-list"></div>
+        </section>
+        <section class="learning-section progress-section">
+          <div class="section-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>学習状況</h2></div></div>
+          <p id="progress-summary" class="materials-message">学習状況を読み込んでいます。</p>
+        </section>
       </div>
       <div id="logout-dialog" class="dialog-backdrop" hidden>
         <section class="help-dialog logout-dialog" role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title">

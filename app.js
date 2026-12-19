@@ -25,6 +25,10 @@ const idInput = document.querySelector("#nexta-id");
 const passwordInput = document.querySelector("#password");
 const userIdLabel = document.querySelector("#user-id-label");
 const logoutButton = document.querySelector("#logout-button");
+const logoutDialog = document.querySelector("#logout-dialog");
+const cancelLogoutButton = document.querySelector("#cancel-logout-button");
+const confirmLogoutButton = document.querySelector("#confirm-logout-button");
+const logoutError = document.querySelector("#logout-error");
 const forgotPasswordButton = document.querySelector("#forgot-password-button");
 const passwordHelpDialog = document.querySelector("#password-help-dialog");
 const closePasswordHelp = document.querySelector("#close-password-help");
@@ -72,8 +76,36 @@ loginForm.addEventListener("submit", async (event) => {
   }
 });
 
-logoutButton.addEventListener("click", async () => {
-  await signOut(auth);
+logoutButton.addEventListener("click", () => {
+  logoutError.hidden = true;
+  logoutDialog.hidden = false;
+  cancelLogoutButton.focus();
+});
+
+function closeLogoutDialog() {
+  if (confirmLogoutButton.disabled) return;
+  logoutDialog.hidden = true;
+  logoutButton.focus();
+}
+
+cancelLogoutButton.addEventListener("click", closeLogoutDialog);
+logoutDialog.addEventListener("click", (event) => {
+  if (event.target === logoutDialog) closeLogoutDialog();
+});
+confirmLogoutButton.addEventListener("click", async () => {
+  confirmLogoutButton.disabled = true;
+  confirmLogoutButton.textContent = "ログアウト中…";
+  logoutError.hidden = true;
+  try {
+    await signOut(auth);
+    logoutDialog.hidden = true;
+  } catch (error) {
+    logoutError.textContent = "ログアウトできませんでした。通信状態を確認して、もう一度お試しください。";
+    logoutError.hidden = false;
+  } finally {
+    confirmLogoutButton.disabled = false;
+    confirmLogoutButton.textContent = "ログアウトする";
+  }
 });
 
 onAuthStateChanged(auth, (user) => {
@@ -101,4 +133,5 @@ passwordHelpDialog.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !passwordHelpDialog.hidden) closePasswordHelpDialog();
+  if (event.key === "Escape" && !logoutDialog.hidden) closeLogoutDialog();
 });

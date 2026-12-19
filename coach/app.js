@@ -1,18 +1,13 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-const firebaseConfig={apiKey:"AIzaSyBw0ya2a3ORWwOVhy0u63p7xbAQFOlpP44",authDomain:"virtual-campus-34a41.firebaseapp.com",projectId:"virtual-campus-34a41",storageBucket:"virtual-campus-34a41.firebasestorage.app",messagingSenderId:"16594414522",appId:"1:16594414522:web:591c2c6ce733131b51cb83"};
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const el=id=>document.getElementById(id);
-const screens=["loading","login","denied","home"];
-function show(name){for(const id of screens)el(id).hidden=id!==name;}
-function identifier(value){const id=value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,63}$/.test(id))throw new Error("先生IDは半角英数字と . _ - の3〜64文字で入力してください。");return id+"@nexta-id.firebaseapp.com";}
-async function verifyTeacher(user){const snap=await getDoc(doc(db,"users",user.uid));return snap.exists()&&snap.data().role==="teacher"&&snap.data().enabled===true;}
-el("form").addEventListener("submit",async event=>{event.preventDefault();const button=el("submit");const error=el("error");error.hidden=true;button.disabled=true;button.textContent="ログイン中…";try{await signInWithEmailAndPassword(auth,identifier(el("id").value),el("password").value);}catch(e){error.textContent=e.message?.startsWith("先生ID")?e.message:"先生IDまたはパスワードを確認してください。";error.hidden=false;}finally{button.disabled=false;button.textContent="ログイン";}});
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,addDoc,getDocs,query,orderBy,serverTimestamp,deleteDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyBw0ya2a3ORWwOVhy0u63p7xbAQFOlpP44",authDomain:"virtual-campus-34a41.firebaseapp.com",projectId:"virtual-campus-34a41",storageBucket:"virtual-campus-34a41.firebasestorage.app",messagingSenderId:"16594414522",appId:"1:16594414522:web:591c2c6ce733131b51cb83"};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+function show(name){for(const id of ["loading","login","denied","home"])$(id).hidden=id!==name;}
+function authId(value){const id=value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,63}$/.test(id))throw Error("先生IDは半角英数字と . _ - の3〜64文字で入力してください。");return id+"@nexta-id.firebaseapp.com";}
+$("form").addEventListener("submit",async e=>{e.preventDefault();$("error").hidden=true;$("submit").disabled=true;try{await signInWithEmailAndPassword(auth,authId($("id").value),$("password").value);}catch(err){$("error").textContent=err.message?.startsWith("先生ID")?err.message:"先生IDまたはパスワードを確認してください。";$("error").hidden=false;}finally{$("submit").disabled=false;}});
+async function loadMaterials(){const host=$("coach-materials"),status=$("materials-status");host.replaceChildren();try{const snap=await getDocs(query(collection(db,"materials"),orderBy("createdAt","desc")));status.textContent=snap.empty?"教材はまだありません。":snap.size+"件";for(const d of snap.docs){const x=d.data(),card=document.createElement("article");card.className="coach-material";const h=document.createElement("h3");h.textContent=x.title;const meta=document.createElement("p");meta.textContent=(x.subject||"")+" / "+(x.grade||"")+" / "+(x.published?"公開中":"非公開");const del=document.createElement("button");del.className="delete-button";del.textContent="削除";del.addEventListener("click",async()=>{if(!confirm("この教材を削除しますか？"))return;del.disabled=true;try{await deleteDoc(doc(db,"materials",d.id));loadMaterials();}catch(e){del.disabled=false;status.textContent="削除できませんでした。";}});card.append(h,meta,del);host.append(card);}}catch(e){status.textContent="教材一覧を取得できません。Firestoreのルールと接続を確認してください。";}}
+$("material-form").addEventListener("submit",async e=>{e.preventDefault();const btn=$("save-material"),msg=$("form-message");btn.disabled=true;btn.textContent="保存中…";msg.textContent="";try{await addDoc(collection(db,"materials"),{title:$("title").value.trim(),subject:$("subject").value,grade:$("grade").value,description:$("description").value.trim(),content:$("content").value.trim(),published:$("published").checked,createdAt:serverTimestamp(),createdBy:auth.currentUser.uid});$("material-form").reset();msg.textContent="教材を保存しました。";await loadMaterials();}catch(e){msg.textContent="保存できませんでした。先生権限とFirestoreの設定を確認してください。";}finally{btn.disabled=false;btn.textContent="教材を保存";}});
 async function logout(){await signOut(auth);}
-el("logout").addEventListener("click",logout);
-el("denied-logout").addEventListener("click",logout);
-onAuthStateChanged(auth,async user=>{if(!user){show("login");return;}show("loading");try{const allowed=await verifyTeacher(user);if(!allowed){show("denied");return;}el("account").textContent="先生アカウント";show("home");}catch(error){show("denied");}});
+$("logout").addEventListener("click",logout);$("denied-logout").addEventListener("click",logout);
+onAuthStateChanged(auth,async user=>{if(!user){show("login");return;}show("loading");try{const p=await getDoc(doc(db,"users",user.uid));if(!p.exists()||p.data().role!=="teacher"||p.data().enabled!==true){show("denied");return;} $("account").textContent="先生アカウント";show("home");await loadMaterials();}catch(e){show("denied");}});

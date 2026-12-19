@@ -61,3 +61,12 @@
   max-height:48px;
   object-fit:contain;
 }
+
+
+/* Logout confirmation */
+.logout-dialog-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:24px;}
+.logout-dialog-actions .primary-button{justify-content:center;min-width:150px;height:46px;padding:0 18px;}
+.secondary-button{height:46px;padding:0 18px;border:1px solid #dce2ec;border-radius:9px;background:#fff;color:#536078;font-weight:600;cursor:pointer;}
+.secondary-button:hover{background:#f5f7fb;}
+.logout-dialog .error-message{margin:0 0 14px;}
+@media(max-width:480px){.logout-dialog-actions{flex-direction:column-reverse;}.logout-dialog-actions button{width:100%;}}

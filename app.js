@@ -5,11 +5,11 @@ import { getFirestore, collection, doc, getDoc, getDocs, query, where, setDoc, s
 const firebaseConfig={apiKey:"AIzaSyBw0ya2a3ORWwOVhy0u63p7xbAQFOlpP44",authDomain:"virtual-campus-34a41.firebaseapp.com",projectId:"virtual-campus-34a41",storageBucket:"virtual-campus-34a41.firebasestorage.app",messagingSenderId:"16594414522",appId:"1:16594414522:web:591c2c6ce733131b51cb83"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s);
-const loading=$("#loading-screen"),login=$("#login-screen"),dashboard=$("#dashboard-screen");
+const loading=$("#loading-screen"),login=$("#login-screen"),dashboard=$("#dashboard-screen"),denied=$("#access-denied-screen");
 const form=$("#login-form"),loginButton=$("#login-button"),loginError=$("#login-error"),idInput=$("#nexta-id"),passwordInput=$("#password");
 const logoutDialog=$("#logout-dialog"),logoutButton=$("#logout-button"),cancelLogout=$("#cancel-logout-button"),confirmLogout=$("#confirm-logout-button"),logoutError=$("#logout-error");
 const helpDialog=$("#password-help-dialog"),forgot=$("#forgot-password-button");
-function screen(name){loading.hidden=name!=="loading";login.hidden=name!=="login";dashboard.hidden=name!=="dashboard";}
+function screen(name){loading.hidden=name!=="loading";login.hidden=name!=="login";dashboard.hidden=name!=="dashboard";denied.hidden=name!=="denied";}
 function authId(value){const id=value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,63}$/.test(id))throw new Error("NEXTA IDは半角英数字と . _ - を使った3〜64文字で入力してください。");return id+"@nexta-id.firebaseapp.com";}
 function showLoginError(message){loginError.textContent=message;loginError.hidden=false;}
 form.addEventListener("submit",async e=>{e.preventDefault();loginError.hidden=true;loginButton.disabled=true;loginButton.querySelector("span").textContent="ログイン中…";try{await signInWithEmailAndPassword(auth,authId(idInput.value),passwordInput.value);}catch(error){showLoginError(error.message?.startsWith("NEXTA ID")?error.message:"NEXTA IDまたはパスワードを確認してください。");}finally{loginButton.disabled=false;loginButton.querySelector("span").textContent="ログイン";}});
@@ -18,7 +18,7 @@ async function loadLearning(user){
  message.textContent="教材を読み込んでいます。";list.replaceChildren();count.textContent="読み込み中";
  try{
   const profile=await getDoc(doc(db,"users",user.uid));
-  if(!profile.exists()||profile.data().role!=="student"||profile.data().enabled!==true){message.textContent="このアカウントはNEXTA（生徒用）として登録されていません。先生に確認してください。";count.textContent="";summary.textContent="";return;}
+  if(!profile.exists()||profile.data().role!=="student"||profile.data().enabled!==true)return false;
   const snap=await getDocs(query(collection(db,"materials"),where("published","==",true)));
   const progressSnap=await getDocs(query(collection(db,"studentProgress"),where("studentId","==",user.uid)));
   const done=new Set(progressSnap.docs.map(d=>d.data().materialId));
@@ -39,9 +39,11 @@ async function loadLearning(user){
    card.append(top,title,desc,body,action);list.append(card);
   }
   summary.textContent=done.size+" / "+items.length+" 件完了";
- }catch(error){message.textContent="教材を取得できませんでした。Firestoreの設定と接続を確認してください。";count.textContent="";summary.textContent="";}
+  return true;
+ }catch(error){message.textContent="教材を取得できませんでした。Firestoreの設定と接続を確認してください。";count.textContent="";summary.textContent="";return true;}
 }
-onAuthStateChanged(auth,async user=>{if(!user){screen("login");return;}screen("loading");await loadLearning(user);$("#user-id-label").textContent="ログイン中";screen("dashboard");});
+onAuthStateChanged(auth,async user=>{if(!user){screen("login");return;}screen("loading");const allowed=await loadLearning(user);if(!allowed){screen("denied");return;}$("#user-id-label").textContent="ログイン中";screen("dashboard");});
+$("#access-denied-logout").addEventListener("click",()=>signOut(auth));
 logoutButton.addEventListener("click",()=>{logoutError.hidden=true;logoutDialog.hidden=false;});
 function closeLogout(){if(!confirmLogout.disabled)logoutDialog.hidden=true;}
 cancelLogout.addEventListener("click",closeLogout);logoutDialog.addEventListener("click",e=>{if(e.target===logoutDialog)closeLogout();});

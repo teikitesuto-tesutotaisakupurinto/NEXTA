@@ -27,7 +27,17 @@
 <section id="denied" class="center" hidden><div class="card"><h1>アクセスできません</h1><p class="muted">このアカウントにはNEXTA COACHの利用権限がありません。</p><button id="denied-logout">ログアウト</button></div></section>
 <section id="home" hidden>
 <header><strong>NEXTA <span>COACH</span></strong><div><span id="account"></span><button id="logout">ログアウト</button></div></header>
-<div class="content"><p class="eyebrow">TEACHER WORKSPACE</p><h1>先生用管理画面</h1><p class="muted">先生アカウントの認証が完了しました。</p><div class="notice"><strong>初期セットアップ</strong><p>生徒管理・教材管理・学習状況・指導記録・利用機能設定は、データ構造と権限ルールを設定した後に有効化します。現在は安全のため、未設定の管理機能を表示・操作できません。</p></div></div>
+<div class="content"><p class="eyebrow">TEACHER WORKSPACE</p><h1>先生用管理画面</h1><p class="muted">教材を作成し、生徒側へ公開できます。</p>
+<section class="panel"><h2>教材を作成</h2><form id="material-form" class="material-form">
+<label>教材名<input id="title" required maxlength="100" placeholder="例：正の数・負の数"></label>
+<div class="form-row"><label>教科<select id="subject"><option>数学</option><option>英語</option><option>国語</option><option>理科</option><option>社会</option></select></label><label>学年<select id="grade"><option>中学1年</option><option>中学2年</option><option>中学3年</option></select></label></div>
+<label>概要<input id="description" maxlength="240" placeholder="学習内容の説明"></label>
+<label>教材本文<textarea id="content" rows="7" required placeholder="問題・説明・解説などを入力"></textarea></label>
+<label class="check-label"><input id="published" type="checkbox"> 作成後すぐに生徒へ公開する</label>
+<p id="form-message" class="form-message" role="status"></p><button id="save-material" type="submit">教材を保存</button>
+</form></section>
+<section class="panel"><h2>登録済み教材</h2><p id="materials-status" class="muted">読み込み中</p><div id="coach-materials" class="coach-materials"></div></section>
+</div>
 </section>
 </main>
 <script type="module" src="./app.js"></script>
